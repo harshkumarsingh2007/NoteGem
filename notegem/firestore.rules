@@ -1,0 +1,105 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null &&
+        request.auth.uid is string &&
+        request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string &&
+        id.size() >= 1 &&
+        id.size() <= 128 &&
+        id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidNotebook(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'title',
+          'chatMode',
+          'modelId',
+          'sourceCount',
+          'studioCardCount',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId',
+          'title',
+          'chatMode',
+          'modelId',
+          'sourceCount',
+          'studioCardCount',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.ownerId is string &&
+        data.ownerId == userId &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 160 &&
+        data.chatMode is string &&
+        data.chatMode in ['grounded', 'general'] &&
+        data.modelId is string &&
+        data.modelId.size() >= 1 &&
+        data.modelId.size() <= 64 &&
+        data.sourceCount is int &&
+        data.sourceCount >= 0 &&
+        data.sourceCount <= 30 &&
+        data.studioCardCount is int &&
+        data.studioCardCount >= 0 &&
+        data.studioCardCount <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    match /users/{userId}/notebooks/{notebookId} {
+      allow get: if isValidId(userId) &&
+        isValidId(notebookId) &&
+        isOwner(userId);
+
+      allow list: if isValidId(userId) &&
+        isOwner(userId) &&
+        request.query.limit != null &&
+        request.query.limit <= 20;
+
+      allow create: if isValidId(userId) &&
+        isValidId(notebookId) &&
+        isOwner(userId) &&
+        isValidNotebook(request.resource.data, userId) &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time;
+
+      allow update: if isValidId(userId) &&
+        isValidId(notebookId) &&
+        isOwner(userId) &&
+        isValidNotebook(request.resource.data, userId) &&
+        request.resource.data.ownerId == resource.data.ownerId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'title',
+          'chatMode',
+          'modelId',
+          'sourceCount',
+          'studioCardCount',
+          'updatedAt'
+        ]) &&
+        request.resource.data.updatedAt == request.time;
+
+      allow delete: if isValidId(userId) &&
+        isValidId(notebookId) &&
+        isOwner(userId);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

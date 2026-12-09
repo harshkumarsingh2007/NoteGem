@@ -1,0 +1,438 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* NoteGem Classical Academic Palette — Exact Tokens */
+  --bg: #FFF9F1;
+  --surface: #FFFCF7;
+  --surface-elevated: #F7EFE2;
+  --surface-hover: #EFE5D5;
+  --border: #E5DCCF;
+  --border-subtle: #EEE7DC;
+  --primary: #175BC5;
+  --primary-hover: #124AA3;
+  --primary-soft: #E6EEFF;
+  --text: #172033;
+  --text-secondary: #344157;
+  --muted: #687386;
+  --success: #238451;
+  --success-soft: rgba(35, 132, 81, 0.10);
+  --warning: #946F2D;
+  --warning-soft: rgba(196, 154, 82, 0.16);
+  --danger: #B4232C;
+  --danger-soft: rgba(180, 35, 44, 0.10);
+  --highlight-bg: rgba(196, 154, 82, 0.25);
+  --highlight-border: #C49A52;
+
+  /* NoteGem Design System Tokens */
+  --ng-bg: #FFF9F1;
+  --ng-surface: #FFFCF7;
+  --ng-surface-white: #FFFFFF;
+  --ng-surface-alt: #F6EFE3;
+  --ng-surface-hover: #EDE3D3;
+  --ng-border: #E5DCCF;
+  --ng-border-strong: #D4C8B6;
+  --ng-navy: #102442;
+  --ng-navy-secondary: #1E3A5F;
+  --ng-primary: #175BC5;
+  --ng-primary-hover: #124AA3;
+  --ng-primary-soft: #E6EEFF;
+  --ng-royal: #175BC5;
+  --ng-royal-hover: #124AA3;
+  --ng-royal-soft: #E6EEFF;
+  --ng-gold: #C49A52;
+  --ng-gold-text: #8C692A;
+  --ng-gold-soft: rgba(196, 154, 82, 0.15);
+  --ng-text: #172033;
+  --ng-text-muted: #525E73;
+  --ng-text-subtle: #687386;
+  --ng-success: #238451;
+  --ng-warning: #946F2D;
+  --ng-danger: #B4232C;
+  --ng-hero-start: #FFFDF9;
+  --ng-hero-end: #F8EFE1;
+  --ng-shadow-card: 0 1px 2px rgba(16, 36, 66, 0.05), 0 1px 3px rgba(16, 36, 66, 0.03);
+  --ng-shadow-dialog: 0 20px 44px -14px rgba(16, 36, 66, 0.24), 0 4px 12px rgba(16, 36, 66, 0.08);
+}
+
+html.dark {
+  /* Classical Academic Midnight Library — Matched Dark Mode */
+  --bg: #0D1625;
+  --surface: #132035;
+  --surface-elevated: #1A2B45;
+  --surface-hover: #223757;
+  --border: #253856;
+  --border-subtle: #1C2C46;
+  --primary: #3B82F6;
+  --primary-hover: #2563EB;
+  --primary-soft: rgba(59, 130, 246, 0.18);
+  --text: #F5F0E6;
+  --text-secondary: #D4DCE8;
+  --muted: #9AA8BE;
+  --success: #45B678;
+  --success-soft: rgba(69, 182, 120, 0.15);
+  --warning: #DFB975;
+  --warning-soft: rgba(196, 154, 82, 0.18);
+  --danger: #F07A82;
+  --danger-soft: rgba(240, 122, 130, 0.15);
+  --highlight-bg: rgba(196, 154, 82, 0.28);
+  --highlight-border: #C49A52;
+
+  /* NoteGem Design System Tokens */
+  --ng-bg: #0D1625;
+  --ng-surface: #132035;
+  --ng-surface-white: #182740;
+  --ng-surface-alt: #1A2B45;
+  --ng-surface-hover: #223757;
+  --ng-border: #253856;
+  --ng-border-strong: #344C72;
+  --ng-navy: #F5F0E6;
+  --ng-navy-secondary: #C6D4EA;
+  --ng-primary: #3B82F6;
+  --ng-primary-hover: #2563EB;
+  --ng-primary-soft: rgba(59, 130, 246, 0.18);
+  --ng-royal: #6AA3FF;
+  --ng-royal-hover: #8EBAFF;
+  --ng-royal-soft: rgba(59, 130, 246, 0.18);
+  --ng-gold: #C49A52;
+  --ng-gold-text: #E2BF7D;
+  --ng-gold-soft: rgba(196, 154, 82, 0.18);
+  --ng-text: #F5F0E6;
+  --ng-text-muted: #C2CEE0;
+  --ng-text-subtle: #9AA8BE;
+  --ng-success: #45B678;
+  --ng-warning: #DFB975;
+  --ng-danger: #F07A82;
+  --ng-hero-start: #101D32;
+  --ng-hero-end: #172945;
+  --ng-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.30);
+  --ng-shadow-dialog: 0 24px 50px -12px rgba(0, 0, 0, 0.62);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--ng-bg);
+  color: var(--ng-text);
+  overscroll-behavior: none;
+}
+
+html.dark body {
+  letter-spacing: 0.006em;
+}
+
+.font-serif-editorial {
+  font-family: 'Lora', Georgia, 'Times New Roman', serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.ng-card-shadow {
+  box-shadow: var(--ng-shadow-card);
+}
+
+.ng-dialog-shadow {
+  box-shadow: var(--ng-shadow-dialog);
+}
+
+/* Academic Hero Banner background */
+.ng-hero-banner {
+  background: linear-gradient(108deg, var(--ng-hero-start) 0%, var(--ng-bg) 52%, var(--ng-hero-end) 100%);
+}
+
+/* Seamless ivory illustration blending in light mode & refined bookplate framing in dark mode */
+.ng-ivory-artwork {
+  mix-blend-mode: multiply;
+}
+html.dark .ng-ivory-artwork {
+  mix-blend-mode: normal;
+  filter: brightness(0.92) contrast(1.04);
+}
+.ng-artwork-frame {
+  border-radius: 8px;
+}
+html.dark .ng-artwork-frame {
+  background: #EFE6D4;
+  border: 1px solid rgba(196, 154, 82, 0.42);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  padding: 4px;
+}
+
+/* Subtle editorial scrollbars */
+.notegem-scroll,
+aside > div,
+section > div {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ng-border-strong) transparent;
+}
+.notegem-scroll::-webkit-scrollbar,
+aside > div::-webkit-scrollbar,
+section > div::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.notegem-scroll::-webkit-scrollbar-track,
+aside > div::-webkit-scrollbar-track,
+section > div::-webkit-scrollbar-track {
+  background: transparent;
+}
+.notegem-scroll::-webkit-scrollbar-thumb,
+aside > div::-webkit-scrollbar-thumb,
+section > div::-webkit-scrollbar-thumb {
+  background: var(--ng-border-strong);
+  border-radius: 3px;
+}
+
+/* Focus rings for keyboard accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ng-primary);
+  outline-offset: 2px;
+}
+
+/* 3D Flashcard flip helpers */
+.flip-card-scene,
+.perspective-1000 {
+  perspective: 1000px;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 150px;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.flip-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Citation inline button — crisp scholarly blue link */
+.citation-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 19px;
+  padding: 0 5px;
+  margin: 0 2px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  background: var(--ng-primary-soft);
+  color: var(--ng-royal);
+  border: 1px solid color-mix(in srgb, var(--ng-royal) 28%, transparent);
+  cursor: pointer;
+  vertical-align: baseline;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.citation-btn:hover {
+  background: var(--ng-primary);
+  border-color: var(--ng-primary);
+  color: #FFFFFF;
+}
+
+/* Highlighted cited passage inside source inspector — archival gold marker */
+mark.cited-passage {
+  background: var(--highlight-bg);
+  color: var(--ng-text);
+  border-bottom: 1.5px solid var(--highlight-border);
+  border-radius: 2px;
+  padding: 1px 3px;
+}
+
+/* User-saved highlight snippet inside source inspector — soft blue ink wash */
+mark.saved-highlight {
+  background: var(--ng-primary-soft);
+  color: var(--ng-text);
+  border-bottom: 1.5px solid var(--ng-royal);
+  border-radius: 2px;
+  padding: 1px 3px;
+}
+
+/* Official Google Sign-in button — restrained warm ivory border */
+.gsi-material-button {
+  background-color: var(--ng-surface-white);
+  border: 1px solid var(--ng-border-strong);
+  border-radius: 6px;
+  color: var(--ng-text);
+  cursor: pointer;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  height: 32px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.gsi-material-button:hover {
+  background-color: var(--ng-surface-alt);
+  border-color: var(--ng-royal);
+}
+.gsi-material-button-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Markdown prose formatting in chat & studio — academic editorial cadence */
+.ng-prose p,
+.prose-notegem p {
+  margin: 0 0 0.75rem 0;
+  line-height: 1.72;
+}
+.ng-prose p:last-child,
+.prose-notegem p:last-child {
+  margin-bottom: 0;
+}
+.ng-prose h1,
+.ng-prose h2,
+.ng-prose h3,
+.ng-prose h4,
+.prose-notegem h1,
+.prose-notegem h2,
+.prose-notegem h3,
+.prose-notegem h4 {
+  font-family: 'Lora', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  color: var(--ng-navy);
+  margin: 1rem 0 0.45rem 0;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+}
+.ng-prose h1,
+.prose-notegem h1 {
+  font-size: 1.24rem;
+}
+.ng-prose h2,
+.prose-notegem h2 {
+  font-size: 1.1rem;
+}
+.ng-prose h3,
+.prose-notegem h3 {
+  font-size: 1rem;
+}
+.ng-prose ul,
+.ng-prose ol,
+.prose-notegem ul,
+.prose-notegem ol {
+  margin: 0.45rem 0 0.75rem 1.25rem;
+  padding: 0;
+}
+.ng-prose ul,
+.prose-notegem ul {
+  list-style: disc;
+}
+.ng-prose ol,
+.prose-notegem ol {
+  list-style: decimal;
+}
+.ng-prose li,
+.prose-notegem li {
+  margin-bottom: 0.3rem;
+  line-height: 1.64;
+}
+.ng-prose blockquote,
+.prose-notegem blockquote {
+  margin: 0.75rem 0;
+  padding: 0.55rem 0.95rem;
+  border-top: 1px solid var(--ng-border);
+  border-bottom: 1px solid var(--ng-border);
+  background: var(--ng-surface-alt);
+  color: var(--ng-text-muted);
+  font-style: italic;
+}
+.ng-prose code,
+.prose-notegem code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.85em;
+  background: var(--ng-surface-alt);
+  border: 1px solid var(--ng-border);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+.ng-prose pre,
+.prose-notegem pre {
+  background: var(--ng-bg);
+  border: 1px solid var(--ng-border);
+  border-radius: 5px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  margin: 0.65rem 0;
+}
+.ng-prose pre code,
+.prose-notegem pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.ng-prose strong,
+.prose-notegem strong {
+  font-weight: 600;
+  color: var(--ng-navy);
+}
+
+/* Keep XR Blocks button contained inside spatial overlay */
+#XRButtonWrapper {
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+#XRButtonWrapper > * {
+  pointer-events: auto;
+}
+.XRButton {
+  background: var(--ng-primary);
+  color: #FFFFFF;
+  border: 1px solid color-mix(in srgb, var(--ng-gold) 50%, transparent);
+  border-radius: 6px;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 10px 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(16, 36, 66, 0.28);
+}
+.XRButton:hover {
+  background: var(--ng-primary-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card-inner,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

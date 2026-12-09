@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "Notebook": {
+      "title": "Notebook",
+      "description": "Cloud-synced NoteGem research notebook metadata owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the notebook owner.",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the research notebook.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "chatMode": {
+          "type": "string",
+          "description": "Active chat grounding mode.",
+          "enum": ["grounded", "general"]
+        },
+        "modelId": {
+          "type": "string",
+          "description": "Configured Gemini model identifier.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "sourceCount": {
+          "type": "integer",
+          "description": "Number of sources currently tracked in this notebook.",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "studioCardCount": {
+          "type": "integer",
+          "description": "Number of generated Studio artifacts saved in this notebook.",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the notebook was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last sync."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "chatMode",
+        "modelId",
+        "sourceCount",
+        "studioCardCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/notebooks/{notebookId}": {
+      "schema": {
+        "$ref": "#/entities/Notebook"
+      },
+      "description": "Private per-user research notebook metadata documents."
+    }
+  }
+}

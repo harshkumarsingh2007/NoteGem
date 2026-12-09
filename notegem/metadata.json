@@ -1,0 +1,6 @@
+{
+  "name": "NoteGem",
+  "description": "A scholarly NotebookLM and Gemini research workspace with grounded citations, studio generators, live voice & translation, deep research, Gmail sync, and a 3D spatial knowledge atlas.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
